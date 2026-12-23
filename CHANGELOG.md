@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Copy an asset's content with a toolbar button, ⇧⌘C or the context menu.
+
+### Fixed
+- Renaming a folder now works.
+- Deleting an asset, folder or tag asks for confirmation.
+- Clear Filters also empties the search field.
+- A deleted tag no longer stays active in the tag filter.
+
 ## 1.1 - 2026-12-23
 
 ### Added

@@ -94,3 +94,12 @@ struct TagChip: View {
             .lineLimit(1)
     }
 }
+
+// MARK: - Pasteboard
+
+extension Asset {
+    func copyContentToPasteboard() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(content, forType: .string)
+    }
+}

@@ -120,4 +120,27 @@ final class AssetFilterTests: XCTestCase {
             Asset(title: title, type: type)
         }
     }
+
+    func test_renameFolder_rejectsEmptyAndDuplicateNames() {
+        let prompts = Folder(name: "Prompts")
+        let agents = Folder(name: "Agents")
+        let sidebar = SidebarViewModel()
+
+        sidebar.renameFolder(prompts, to: "  ", existing: [prompts, agents])
+        sidebar.renameFolder(prompts, to: "Agents", existing: [prompts, agents])
+        XCTAssertEqual(prompts.name, "Prompts")
+
+        sidebar.renameFolder(prompts, to: " Ideas ", existing: [prompts, agents])
+        XCTAssertEqual(prompts.name, "Ideas")
+    }
+
+    func test_removeFromTagFilter_dropsOnlyThatTag() {
+        let first = Tag(name: "a")
+        let second = Tag(name: "b")
+        let list = AssetListViewModel()
+        list.tagFilter = [first, second]
+
+        list.removeFromTagFilter(first)
+        XCTAssertEqual(list.tagFilter.map(\.name), ["b"])
+    }
 }

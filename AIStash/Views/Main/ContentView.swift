@@ -44,7 +44,8 @@ struct ContentView: View {
             SidebarView(
                 viewModel: sidebarVM,
                 folders: allFolders,
-                tags: allTags
+                tags: allTags,
+                onDeleteTag: { listVM.removeFromTagFilter($0) }
             )
             .navigationSplitViewColumnWidth(min: 200, ideal: 220, max: 280)
         } content: {

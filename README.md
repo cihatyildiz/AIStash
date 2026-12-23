@@ -257,6 +257,7 @@ A colored label. Many-to-many with Asset. Deleting a tag removes it from all ass
 | Shortcut | Action |
 |---|---|
 | `⌘N` | New Asset |
+| `⌘⇧C` | Copy the selected asset's content |
 | `⌘O` | Open a library file |
 | `⌘S` | Save the library to a file |
 | `⌘⇧E` | Open Export sheet |
