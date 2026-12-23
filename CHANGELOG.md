@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2 - 2026-12-23
 
 ### Added
 - Copy an asset's content with a toolbar button, ⇧⌘C or the context menu.
