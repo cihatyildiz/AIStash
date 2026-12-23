@@ -1,10 +1,7 @@
 name: Build macOS App
 
+# Manual only until the Developer ID signing and notarization secrets are set.
 on:
-  push:
-    branches:
-      - main
-      - master
   workflow_dispatch:
 
 env:

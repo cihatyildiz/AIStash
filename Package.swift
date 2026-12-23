@@ -35,7 +35,7 @@ let package = Package(
             name: "AIStashApp",
             dependencies: ["AIStashCore"],
             path: "AIStash",
-            exclude: ["Resources/Info.plist"],
+            exclude: ["Resources/Info.plist", "Resources/Assets.xcassets"],
             sources: ["App", "Views", "Resources"],
             swiftSettings: [
                 .enableExperimentalFeature("StrictConcurrency")
