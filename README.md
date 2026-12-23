@@ -19,7 +19,17 @@ AIStash is a local-first, open-source macOS app for your AI prompts, skills, age
 
 Get the latest DMG from [Releases](https://github.com/cihatyildiz/AIStash/releases/latest) and drag AIStash to Applications.
 
-The app is **not notarized** by Apple yet, so macOS blocks it on first launch. Try to open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. If you prefer not to do that, build it from source.
+> [!WARNING]
+> ### macOS will block AIStash the first time you open it
+> This is expected: the app is not notarized by Apple yet.
+>
+> 1. Open AIStash once. When macOS blocks it, click **Done**.
+> 2. Go to **System Settings > Privacy & Security** and scroll down.
+> 3. Click **Open Anyway** next to the AIStash message, then confirm.
+>
+> You only need to do this once.
+
+If you prefer not to do that, build it from source.
 
 ---
 
