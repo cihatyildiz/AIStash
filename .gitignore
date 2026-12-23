@@ -54,3 +54,6 @@ playground.xcworkspace
 # Environment
 .env
 .env.local
+
+# Local data store backups
+store-backups/
