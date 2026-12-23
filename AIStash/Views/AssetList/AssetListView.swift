@@ -39,6 +39,7 @@ struct AssetListView: View {
 
     @State private var sortOrder: AssetSortOrder = .modifiedDesc
     @State private var groupByType: Bool = false
+    @State private var assetPendingDeletion: Asset? = nil
 
     // MARK: - Computed
 
@@ -69,6 +70,20 @@ struct AssetListView: View {
             assetList
         }
         .navigationTitle(navigationTitle)
+        .confirmationDialog(
+            "Delete “\(assetPendingDeletion?.title ?? "")”?",
+            isPresented: Binding(
+                get: { assetPendingDeletion != nil },
+                set: { if !$0 { assetPendingDeletion = nil } }
+            ),
+            presenting: assetPendingDeletion
+        ) { asset in
+            Button("Delete", role: .destructive) {
+                viewModel.deleteAsset(asset, in: context)
+            }
+        } message: { _ in
+            Text("This cannot be undone.")
+        }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 sortMenu
@@ -213,6 +228,12 @@ struct AssetListView: View {
     @ViewBuilder
     private func contextMenu(for asset: Asset) -> some View {
         Button {
+            asset.copyContentToPasteboard()
+        } label: {
+            Label("Copy Content", systemImage: "doc.on.clipboard")
+        }
+
+        Button {
             viewModel.toggleFavorite(asset)
         } label: {
             Label(
@@ -241,8 +262,8 @@ struct AssetListView: View {
 
         Divider()
 
-        Button("Delete", role: .destructive) {
-            viewModel.deleteAsset(asset, in: context)
+        Button("Delete…", role: .destructive) {
+            assetPendingDeletion = asset
         }
         .disabled(asset.isLocked == true)
     }

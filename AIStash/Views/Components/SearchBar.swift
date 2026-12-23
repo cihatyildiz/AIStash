@@ -51,5 +51,9 @@ struct SearchBar: View {
         .padding(.vertical, 7)
         .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
         .onAppear { inputText = text }
+        // Follow external changes such as "Clear Filters".
+        .onChange(of: text) { _, newValue in
+            if newValue != inputText { inputText = newValue }
+        }
     }
 }

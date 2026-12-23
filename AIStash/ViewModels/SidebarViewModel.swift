@@ -74,6 +74,15 @@ public final class SidebarViewModel {
         selection = .folder(folder)
     }
 
+    /// Ignores empty and duplicate names: same-named folders are merged on launch.
+    public func renameFolder(_ folder: Folder, to newName: String, existing: [Folder]) {
+        let name = newName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty,
+              !existing.contains(where: { $0.id != folder.id && $0.name == name })
+        else { return }
+        folder.name = name
+    }
+
     public func deleteFolder(_ folder: Folder, in context: ModelContext) {
         // Assets in this folder will have their `folder` set to nil (nullify rule).
         context.delete(folder)

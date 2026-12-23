@@ -72,6 +72,7 @@ struct AssetDetailView: View {
         .background(.background)
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                copyButton(asset)
                 favoriteButton(asset)
                 archiveButton(asset)
                 lockButton(asset)
@@ -280,6 +281,16 @@ struct AssetDetailView: View {
     }
 
     // MARK: - Toolbar Buttons
+
+    private func copyButton(_ asset: Asset) -> some View {
+        Button {
+            asset.copyContentToPasteboard()
+        } label: {
+            Label("Copy Content", systemImage: "doc.on.clipboard")
+        }
+        .keyboardShortcut("c", modifiers: [.command, .shift])
+        .help("Copy content (⇧⌘C)")
+    }
 
     private func favoriteButton(_ asset: Asset) -> some View {
         Button {

@@ -137,6 +137,11 @@ public final class AssetListViewModel {
         tagFilter = []
     }
 
+    /// Call before deleting a tag so the filter never holds a deleted model.
+    public func removeFromTagFilter(_ tag: Tag) {
+        tagFilter = tagFilter.filter { $0.id != tag.id }
+    }
+
     public var hasActiveFilters: Bool {
         typeFilter != nil || !tagFilter.isEmpty || !searchQuery.isEmpty
     }

@@ -20,6 +20,7 @@ struct SidebarView: View {
     @Bindable var viewModel: SidebarViewModel
     let folders: [Folder]
     let tags: [Tag]
+    let onDeleteTag: (Tag) -> Void
 
     @Environment(\.modelContext) private var context
 
@@ -31,6 +32,10 @@ struct SidebarView: View {
 
     @State private var newTagName: String = ""
     @State private var newTagColor: String = "#888888"
+
+    @State private var renamedFolderName: String = ""
+    @State private var folderPendingDeletion: Folder? = nil
+    @State private var tagPendingDeletion: Tag? = nil
 
     // MARK: - Body
 
@@ -49,6 +54,51 @@ struct SidebarView: View {
             ToolbarItem(placement: .primaryAction) {
                 newAssetButton
             }
+        }
+        .alert(
+            "Rename Folder",
+            isPresented: Binding(
+                get: { viewModel.folderBeingRenamed != nil },
+                set: { if !$0 { viewModel.folderBeingRenamed = nil } }
+            ),
+            presenting: viewModel.folderBeingRenamed
+        ) { folder in
+            TextField("Folder name", text: $renamedFolderName)
+            Button("Rename") {
+                viewModel.renameFolder(folder, to: renamedFolderName, existing: folders)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("Folder names must be unique.")
+        }
+        .confirmationDialog(
+            "Delete folder “\(folderPendingDeletion?.name ?? "")”?",
+            isPresented: Binding(
+                get: { folderPendingDeletion != nil },
+                set: { if !$0 { folderPendingDeletion = nil } }
+            ),
+            presenting: folderPendingDeletion
+        ) { folder in
+            Button("Delete Folder", role: .destructive) {
+                viewModel.deleteFolder(folder, in: context)
+            }
+        } message: { _ in
+            Text("Its assets are kept and moved out of the folder.")
+        }
+        .confirmationDialog(
+            "Delete tag “\(tagPendingDeletion?.name ?? "")”?",
+            isPresented: Binding(
+                get: { tagPendingDeletion != nil },
+                set: { if !$0 { tagPendingDeletion = nil } }
+            ),
+            presenting: tagPendingDeletion
+        ) { tag in
+            Button("Delete Tag", role: .destructive) {
+                onDeleteTag(tag)
+                viewModel.deleteTag(tag, in: context)
+            }
+        } message: { _ in
+            Text("The tag is removed from all assets. The assets are kept.")
         }
         // New Folder Sheet
         .sheet(isPresented: $viewModel.isCreatingFolder) {
@@ -113,11 +163,12 @@ struct SidebarView: View {
                     .tag(SidebarSelection.folder(folder))
                     .contextMenu {
                         Button("Rename") {
+                            renamedFolderName = folder.name
                             viewModel.folderBeingRenamed = folder
                         }
                         Divider()
-                        Button("Delete Folder", role: .destructive) {
-                            viewModel.deleteFolder(folder, in: context)
+                        Button("Delete Folder…", role: .destructive) {
+                            folderPendingDeletion = folder
                         }
                     }
             }
@@ -147,8 +198,8 @@ struct SidebarView: View {
                 }
                 .tag(SidebarSelection.tag(tag))
                 .contextMenu {
-                    Button("Delete Tag", role: .destructive) {
-                        viewModel.deleteTag(tag, in: context)
+                    Button("Delete Tag…", role: .destructive) {
+                        tagPendingDeletion = tag
                     }
                 }
             }
