@@ -1,39 +1,25 @@
 # AIStash
 
+[![Tests](https://github.com/cihatyildiz/AIStash/actions/workflows/test.yml/badge.svg)](https://github.com/cihatyildiz/AIStash/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/cihatyildiz/AIStash)](https://github.com/cihatyildiz/AIStash/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-lightgrey)
+
 **A native macOS app for storing, organizing, and searching AI-related assets.**
 
-AIStash is a local-first, open-source macOS desktop application for managing your AI prompts, skills, agents, workflows, templates, and notes — all in one place, with no cloud dependency.
+AIStash is a local-first, open-source macOS app for your AI prompts, skills, agents, workflows, templates, and notes. Everything stays on your Mac: no account, no cloud.
 
----
+![AIStash main window](docs/screenshots/main.png)
 
-## Screenshots
+| Dark mode | Filters | Import & export |
+|---|---|---|
+| ![Dark mode](docs/screenshots/dark.png) | ![Filter panel](docs/screenshots/filters.png) | ![Import and export](docs/screenshots/import-export.png) |
 
-> The app uses a standard macOS three-pane layout: Sidebar → Asset List → Detail Editor.
+## Download
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│  AIStash                                                            │
-├──────────────┬──────────────────────┬───────────────────────────────┤
-│  Library     │  All Assets    [+]   │  System Prompt: Helpful…      │
-│  ─────────── │  ─────────────────── │  ───────────────────────────  │
-│  All Assets  │  🔵 System Prompt…   │  Type: [Prompt ▾]  ★ Fav      │
-│  ★ Favorites │  🟢 Python Tool…     │  Folder: [Prompts ▾]          │
-│  Archive     │  🟣 RAG Q&A Agent    │  Tags: [gpt-4o] [+]           │
-│              │  🟠 Code Review…     │                               │
-│  Folders     │  🔵 Chain-of-Tho…    │  Content                      │
-│  ─────────── │                      │  ┌─────────────────────────┐  │
-│  [+] Prompts │  Search: [       ]   │  │ You are a helpful,      │  │
-│  Agents      │  Filters ▾           │  │ harmless, and honest…   │  │
-│  Workflows   │                      │  └─────────────────────────┘  │
-│  Research    │                      │                               │
-│              │                      │  Metadata ▾                   │
-│  Tags        │                      │  model: gpt-4o                │
-│  ─────────── │                      │  temperature: 0.7             │
-│  [+] gpt-4o  │                      │                               │
-│  claude      │                      │  Created Mar 14, 2025         │
-│  rag         │                      │  Modified 2 hours ago         │
-└──────────────┴──────────────────────┴───────────────────────────────┘
-```
+Get the latest DMG from [Releases](https://github.com/cihatyildiz/AIStash/releases/latest) and drag AIStash to Applications.
+
+The app is **not notarized** by Apple yet, so macOS blocks it on first launch. Try to open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. If you prefer not to do that, build it from source.
 
 ---
 
@@ -75,7 +61,7 @@ AIStash is a local-first, open-source macOS desktop application for managing you
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/AIStash.git
+git clone https://github.com/cihatyildiz/AIStash.git
 cd AIStash
 ```
 
@@ -95,24 +81,10 @@ Or double-click `AIStash.xcodeproj` in Finder.
 
 The app will launch with sample seed data pre-populated so you can explore all features immediately.
 
-> **Distribution note:** Current GitHub builds are not yet signed and notarized with Apple Developer ID. If you download a packaged app, macOS may show a warning such as `Apple could not verify "AIStash" is free of malware that may harm your Mac or compromise your privacy.`
->
-> **How to bypass it for now**
-> 1. Try opening `AIStash.app` once and let macOS block it.
-> 2. Open **System Settings > Privacy & Security**.
-> 3. Scroll to the security section near the bottom.
-> 4. Find the message about `AIStash` being blocked and click **Open Anyway**.
-> 5. Confirm by clicking **Open** in the follow-up dialog.
->
-> You can also try **Control-click > Open** on the app in Finder, then choose **Open** from the dialog. This warning will go away once the app is distributed with proper Apple signing and notarization.
-
 ### 4. Run tests
 
 ```bash
-# From the command line (requires Xcode Command Line Tools)
-xcodebuild test -scheme AIStash -destination 'platform=macOS'
-
-# Or press ⌘U in Xcode
+swift test
 ```
 
 ---
@@ -275,42 +247,20 @@ A colored label. Many-to-many with Asset. Deleting a tag removes it from all ass
 | Shortcut | Action |
 |---|---|
 | `⌘N` | New Asset |
+| `⌘O` | Open a library file |
+| `⌘S` | Save the library to a file |
 | `⌘⇧E` | Open Export sheet |
 | `⌘⇧I` | Open Import sheet |
 
 ---
 
+## Where your data lives
+
+The library is a SwiftData (SQLite) store in `~/Library/Application Support/default.store`. Use **File > Save Library As…** to back it up.
+
 ## Contributing
 
-Contributions are welcome. Please follow these guidelines:
-
-1. **Fork** the repository and create a feature branch: `git checkout -b feature/my-feature`
-2. **Keep files small and focused.** Each file should have a single, clear responsibility.
-3. **Write tests** for any new filtering, sorting, or service logic.
-4. **Follow the existing naming conventions** (descriptive, no abbreviations).
-5. **Open a pull request** with a clear description of the change and why it's needed.
-
-### Suggested contributions
-
-- iCloud sync via CloudKit (the SwiftData container supports this with a one-line change)
-- Markdown rendering in the content editor
-- Syntax highlighting for code-type assets
-- Bulk operations (select multiple, batch tag, batch move to folder)
-- Quick capture via a menu bar popover
-- Spotlight integration via `NSUserActivity`
-
----
-
-## Roadmap
-
-| Phase | Status | Description |
-|---|---|---|
-| Phase 1 | ✅ Complete | Architecture, data model, folder structure |
-| Phase 2 | ✅ Complete | App shell, three-pane layout, local persistence, seed data |
-| Phase 3 | ✅ Complete | Search, tagging, grouping, filtering, sort |
-| Phase 4 | ✅ Complete | Import/Export JSON, unit tests, README |
-| Phase 5 | Planned | iCloud sync, Markdown editor, syntax highlighting |
-| Phase 6 | Planned | Menu bar quick capture, Spotlight integration |
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and pick an [open issue](https://github.com/cihatyildiz/AIStash/issues). Report security problems as described in [SECURITY.md](SECURITY.md).
 
 ---
 

@@ -57,3 +57,6 @@ playground.xcworkspace
 
 # Local data store backups
 store-backups/
+
+# Build output
+*.dmg
