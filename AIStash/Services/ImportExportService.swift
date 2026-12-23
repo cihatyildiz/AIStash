@@ -99,10 +99,16 @@ public final class ImportExportService {
     /// Existing assets (matched by ID) are skipped to avoid duplicates.
     @discardableResult
     public func importBundle(from data: Data, into context: ModelContext) throws -> ImportResult {
+        try insert(decode(data), into: context)
+    }
+
+    private func decode(_ data: Data) throws -> ExportBundle {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        let bundle = try decoder.decode(ExportBundle.self, from: data)
+        return try decoder.decode(ExportBundle.self, from: data)
+    }
 
+    private func insert(_ bundle: ExportBundle, into context: ModelContext) throws -> ImportResult {
         var inserted = 0
         var skipped  = 0
 
@@ -185,6 +191,9 @@ public final class ImportExportService {
     /// Replaces the current library contents with the contents of a JSON bundle.
     @discardableResult
     public func replaceLibrary(from data: Data, into context: ModelContext) throws -> ReplaceImportResult {
+        // Decode first: a bad file must not touch the current library.
+        let bundle = try decode(data)
+
         let existingAssets = (try? context.fetch(FetchDescriptor<Asset>())) ?? []
         let existingFolders = (try? context.fetch(FetchDescriptor<Folder>())) ?? []
         let existingTags = (try? context.fetch(FetchDescriptor<Tag>())) ?? []
@@ -198,7 +207,7 @@ public final class ImportExportService {
         existingTags.forEach { context.delete($0) }
         try context.save()
 
-        let importResult = try importBundle(from: data, into: context)
+        let importResult = try insert(bundle, into: context)
         return ReplaceImportResult(
             deletedAssets: deletedAssetCount,
             deletedFolders: deletedFolderCount,

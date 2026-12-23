@@ -200,4 +200,12 @@ final class ImportExportTests: XCTestCase {
         XCTAssertEqual(fetchedFolders.map(\.name), ["Imported"])
         XCTAssertEqual(fetchedTags.map(\.name), ["fresh"])
     }
+
+    func test_replaceLibrary_invalidFile_keepsExistingData() throws {
+        context.insert(Asset(title: "Keep me", type: .note))
+        try context.save()
+
+        XCTAssertThrowsError(try service.replaceLibrary(from: Data("not json".utf8), into: context))
+        XCTAssertEqual(try context.fetch(FetchDescriptor<Asset>()).map(\.title), ["Keep me"])
+    }
 }
