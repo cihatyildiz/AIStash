@@ -34,6 +34,10 @@ struct AssetDetailView: View {
                 placeholderView
             }
         }
+        .onChange(of: asset?.id) { _, _ in
+            viewModel.newMetadataKey = ""
+            viewModel.newMetadataValue = ""
+        }
     }
 
     // MARK: - Placeholder
